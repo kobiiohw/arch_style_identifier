@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %} 
+    <h1>Identify that building!</h1>
+    
+    <form method="post" enctype="multipart/form-data" onchange="this.form.submit()">
+        <input type="file" name="image" accept="image/*">
+        <button type="submit">Identify it now!</button>
+    </form>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    {% if results %}
+        <h2> Top Matches</h2>
+        <img src="data:image/jpeg;base64,{{ image_data }}" class="preview" alt="Uploaded building">
+    <ul>
+        {% for r in results %}
+            <li>{{ r.label }}: {{ (r.score * 100) | round(1) }}%</li>
+            <div class="bar" style="width: {{ r.score * 100 }}%"></div>
+        {% endfor %}
+    </ul>
+    {% endif %}
+{% endblock %}
